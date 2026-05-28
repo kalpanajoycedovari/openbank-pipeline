@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "One row per Open Banking transaction. Typed columns derived from raw.transactions.payload."
+    columns:
+      - name: transaction_id
+        description: "Stable, deterministic UUID for each transaction."
+        tests: [not_null, unique]
+      - name: account_id
+        description: "Account the transaction belongs to."
+        tests: [not_null]
+      - name: transaction_at
+        description: "Transaction timestamp with timezone."
+        tests: [not_null]
+      - name: amount_gbp
+        description: "Absolute transaction amount in GBP. Always positive."
+        tests:
+          - not_null
+      - name: signed_amount_gbp
+        description: "Amount with sign: positive for income, negative for spend."
+        tests: [not_null]
+      - name: direction
+        description: "DEBIT (money out) or CREDIT (money in)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['DEBIT', 'CREDIT']
+      - name: currency
+        description: "ISO currency code. Synthetic data is GBP-only."
+        tests:
+          - accepted_values:
+              values: ['GBP']
+      - name: category_hint
+        description: "Loose category from the generator. Will be refined by the ML categoriser in Phase 4."
+        tests: [not_null]
+
+  - name: stg_merchants
+    description: "One row per unique merchant. Useful for ML categorisation features."
+    columns:
+      - name: merchant_key
+        description: "md5 hash of merchant_name_raw, used as a stable key downstream."
+        tests: [not_null, unique]
+      - name: merchant_name_raw
+        tests: [not_null]
+      - name: txn_count
+        tests: [not_null]
+
+  - name: stg_accounts
+    description: "One row per account with aggregated activity metrics."
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+      - name: total_txn_count
+        tests: [not_null]

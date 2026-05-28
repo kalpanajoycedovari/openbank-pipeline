@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fct_monthly_spending
+    description: "Monthly aggregates per category. Backbone of all dashboard charts."
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+      - name: total_spend_gbp
+        tests: [not_null]
+      - name: txn_count
+        tests: [not_null]
+
+  - name: fct_category_trends
+    description: "Month-over-month change and 12m rolling average per category."
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+
+  - name: dim_recurring_subscriptions
+    description: "Auto-detected recurring payments. Powers the subscription audit page in the dashboard."
+    columns:
+      - name: merchant_name_raw
+        tests: [not_null]
+      - name: occurrences
+        tests: [not_null]
+      - name: detected_cadence
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['monthly', 'weekly', 'biweekly', 'quarterly', 'irregular']
+
+  - name: fct_savings_rate
+    description: "Monthly income vs spend vs net flow with savings rate %."
+    columns:
+      - name: month
+        tests: [not_null, unique]
+      - name: total_income_gbp
+        tests: [not_null]
+      - name: total_spend_gbp
+        tests: [not_null]
+
+  - name: fct_cashflow_daily
+    description: "Daily cashflow with running balance. Feeder for Prophet forecast."
+    columns:
+      - name: date
+        tests: [not_null, unique]
+      - name: net_flow_gbp
+        tests: [not_null]

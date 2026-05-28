@@ -1,0 +1,44 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Secrets
+.env
+.env.local
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+.dbt/
+
+# Data
+data/raw/*.json
+data/raw/*.jsonl
+data/raw/*.csv
+data/processed/*.parquet
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ML artefacts
+src/ml/models/*.joblib
+src/ml/models/*.pkl
+!src/ml/models/.gitkeep
+
+# Prefect
+.prefect/
+
+# Power BI temp files (uncomment .pbix line if you want to exclude the dashboard file)
+*.pbix.tmp
+# *.pbix
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

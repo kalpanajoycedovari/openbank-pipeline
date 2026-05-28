@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw bronze layer fed by the ingestion pipeline."
+    schema: raw
+    tables:
+      - name: transactions
+        description: "Raw Open Banking transactions stored as JSONB plus ingestion metadata."
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: { count: 26, period: hour }
+          error_after: { count: 48, period: hour }
+        columns:
+          - name: id
+            tests: [not_null, unique]
+          - name: ingestion_run_id
+            tests: [not_null]
+          - name: ingested_at
+            tests: [not_null]
+          - name: source
+            tests: [not_null]
+          - name: payload
+            tests: [not_null]
+          - name: transaction_id
+            tests: [not_null, unique]
+
+  - name: ml
+    description: "ML predictions and feature artefacts."
+    schema: ml
+    tables:
+      - name: transaction_categories
+        description: "Per-transaction category predictions from the LightGBM categoriser."
+        columns:
+          - name: transaction_id
+            tests: [not_null, unique]
+          - name: predicted_label
+            tests: [not_null]
+          - name: confidence
+            tests: [not_null]

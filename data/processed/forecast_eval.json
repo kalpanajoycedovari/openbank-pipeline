@@ -1,0 +1,13 @@
+{
+  "trained_at": "2026-05-27T12:25:37.903294Z",
+  "history_days": 366,
+  "horizon_days": 90,
+  "forecast_run_id": "d9b95e02-66c2-4a7d-b635-702c95cb7ed4",
+  "rows_written": 90,
+  "evaluation": {
+    "mae_gbp": 130.55937022761756,
+    "rmse_gbp": 263.6589921567533,
+    "mape": 3.8175277278137862,
+    "coverage": 0.9
+  }
+}

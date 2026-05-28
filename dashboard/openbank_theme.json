@@ -1,0 +1,51 @@
+{
+    "name": "OpenBank Amber",
+    "dataColors": [
+        "#F59E0B",
+        "#FBBF24",
+        "#92400E",
+        "#78350F",
+        "#FCD34D",
+        "#FDE68A",
+        "#1F2937",
+        "#6B7280",
+        "#10B981",
+        "#EF4444"
+    ],
+    "background": "#FFFBEB",
+    "foreground": "#1F2937",
+    "tableAccent": "#F59E0B",
+    "good": "#10B981",
+    "neutral": "#F59E0B",
+    "bad": "#EF4444",
+    "maximum": "#92400E",
+    "center": "#FBBF24",
+    "minimum": "#FEF3C7",
+    "null": "#E5E7EB",
+    "textClasses": {
+        "title": {
+            "fontSize": 18,
+            "fontFace": "Segoe UI Semibold",
+            "color": "#1F2937"
+        },
+        "header": {
+            "fontSize": 14,
+            "fontFace": "Segoe UI Semibold",
+            "color": "#1F2937"
+        },
+        "label": {
+            "fontSize": 11,
+            "fontFace": "Segoe UI",
+            "color": "#374151"
+        }
+    },
+    "visualStyles": {
+        "*": {
+            "*": {
+                "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+                "border": [{ "show": true, "color": { "solid": { "color": "#FDE68A" } }, "radius": 8 }],
+                "title": [{ "show": true, "fontColor": { "solid": { "color": "#1F2937" } }, "fontSize": 14, "fontFamily": "Segoe UI Semibold" }]
+            }
+        }
+    }
+}
